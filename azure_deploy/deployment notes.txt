@@ -1,7 +1,7 @@
 To deploy to an azure web app with no .net:
 (reference https://www.newventuresoftware.com/blog/deploying-angular-4-cli-apps-to-iis-on-azure )
 
-1) ng build --prod
+1) npm ci, then npm run build
 2) create a web.config in dist/ngapp02/
   contents:
 

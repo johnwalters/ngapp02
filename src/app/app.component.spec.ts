@@ -1,27 +1,20 @@
-import { TestBed, async } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
+
 describe('AppComponent', () => {
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [
-        AppComponent
-      ],
-    }).compileComponents();
-  }));
-  it('should create the app', async(() => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({ imports: [AppComponent] }).compileComponents();
+  });
+
+  it('creates the root component with its existing title', () => {
     const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.debugElement.componentInstance;
-    expect(app).toBeTruthy();
-  }));
-  it(`should have as title 'app'`, async(() => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.debugElement.componentInstance;
-    expect(app.title).toEqual('app');
-  }));
-  it('should render title in a h1 tag', async(() => {
+    expect(fixture.componentInstance.title).toBe('ngApp02');
+  });
+
+  it('renders the existing welcome heading in the app entry component', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.debugElement.nativeElement;
-    expect(compiled.querySelector('h1').textContent).toContain('Welcome to ngapp02!');
-  }));
+    const page: HTMLElement = fixture.nativeElement;
+    expect(page.querySelector('h1')?.textContent?.trim()).toBe('ngApp02 is a good app! GOOD BOY!!');
+  });
 });
